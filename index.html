@@ -152,7 +152,7 @@ main { position:relative; z-index:1; }
 </header>
 <main>
  <section id="home" class="hero" aria-label="Manfolk">
-  <div class="hero-media" aria-hidden="true"><video id="hero-video" muted playsinline loop preload="metadata" poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type='video/mp4; codecs="hvc1"'></video><canvas width="480" height="854" id="hero-canvas"></canvas></div>
+  <div class="hero-media" aria-hidden="true"><video id="hero-video" muted playsinline loop preload="metadata" poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type='video/mp4; codecs="avc1.640033"'></video><canvas width="480" height="854" id="hero-canvas"></canvas></div>
   <div class="hero-shade"></div>
   <div class="hero-content"><h1>A seat for<br>every <span class="accent">story.</span></h1><p class="subtitle">Coffee at first light.<br>Cocktails after dark.</p><div class="hero-times"><span><b>09:00–17:00</b> &nbsp; Coffee</span><i></i><span><b>17:00 onwards</b> &nbsp; Cocktails</span></div><div class="hero-actions"><a class="small-link" href="#coffee">Explore our menu <span>↓</span></a><button class="sound-btn" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="sound-path" d="M16 9l5 6m0-6l-5 6"/></svg><span>Sound off</span></button></div></div>
   <audio id="hero-audio" src="assets/hero-audio.m4a" preload="none" loop></audio>
@@ -271,7 +271,7 @@ function frameFallback(){if(usingFallback)return;usingFallback=true;video.pause(
 function pauseHero(){video.pause();playing=false;cancelAnimationFrame(raf);audio.pause()}
 function resumeHero(){if(reduced.matches||!visible||document.hidden)return;if(usingFallback&&fallbackReady){if(!playing){playing=true;startTime=0;raf=requestAnimationFrame(renderFrames)}}else{video.play().then(()=>video.classList.add('ready')).catch(frameFallback)}if(soundWanted)audio.play().catch(()=>{})}
 video.addEventListener('error',frameFallback);video.querySelector('source').addEventListener('error',frameFallback);video.addEventListener('playing',()=>video.classList.add('ready'));
-if(!reduced.matches){if(!video.canPlayType('video/mp4; codecs="hvc1"'))frameFallback();else resumeHero()}
+if(!reduced.matches){if(!video.canPlayType('video/mp4; codecs="avc1.640033"'))frameFallback();else resumeHero()}
 if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)resumeHero();else pauseHero()},{threshold:.12}).observe(hero)}
 document.addEventListener('visibilitychange',()=>document.hidden?pauseHero():resumeHero());reduced.addEventListener?.('change',()=>reduced.matches?pauseHero():resumeHero());
 sound.addEventListener('click',async()=>{if(soundWanted){soundWanted=false;audio.pause();audio.currentTime=0}else{try{await audio.play();soundWanted=true}catch{soundWanted=false}}sound.setAttribute('aria-pressed',String(soundWanted));sound.querySelector('span').textContent=soundWanted?'Sound on':'Sound off';document.getElementById('sound-path').setAttribute('d',soundWanted?'M15 9q5 3 0 6m2-8q8 5 0 10':'M16 9l5 6m0-6l-5 6')});
